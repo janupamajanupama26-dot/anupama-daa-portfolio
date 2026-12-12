@@ -6,7 +6,7 @@ export const PORTFOLIO_CONFIG = {
   branch: 'Computer Science and Engineering',
   university: 'KLE Technological University, Hubballi',
   graduationYear: '2029',
-  course: 'Design and Analysis of Algorithms (26ECSC202)',
+  course: 'Design and Analysis of Algorithms',
   submissionType: 'Self-Learning Portfolio (Theory & Lab)',
   sourceCodeRepoUrl: '',
 };

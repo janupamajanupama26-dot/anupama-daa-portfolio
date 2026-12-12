@@ -97,7 +97,7 @@ export default function SubjectOverviewPage() {
     <article>
       <PageBanner
         title="Design and Analysis of Algorithms (DAA)"
-        subtitle="Course Code: 26ECSC202 · KLE Technological University, Hubballi"
+        subtitle="KLE Technological University, Hubballi"
       />
 
       <div className="content-container">
@@ -109,7 +109,7 @@ export default function SubjectOverviewPage() {
           </h2>
           <div className="prose">
             <p>
-              <strong>Design and Analysis of Algorithms (26ECSC202)</strong> is a core Computer
+              <strong>Design and Analysis of Algorithms</strong> is a core Computer
               Science subject focused on developing efficient, reliable solutions to computational
               problems. It covers how to design algorithms systematically, evaluate their asymptotic
               performance, optimize time and space complexity, and select the right strategy for a
