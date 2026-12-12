@@ -71,8 +71,8 @@ export const LAB_PART_2 = {
     benchmark: {
       xLabel: 'Number of Elements (N)',
       series: [
-        { key: 'skipList', name: 'Skip List (p=0.5)', color: '#004c4c' },
-        { key: 'stdSet', name: 'std::set (Red-Black Tree)', color: '#66b2b2' },
+        { key: 'skipList', name: 'Skip List (p=0.5)', color: '#233F5B' },
+        { key: 'stdSet', name: 'std::set (Red-Black Tree)', color: '#83B9E6' },
       ],
       data: [
         { n: 1000, skipList: 0.281, stdSet: 0.382 },
@@ -172,8 +172,8 @@ export const LAB_PART_2 = {
     benchmark: {
       xLabel: 'Text Length (N), Pattern = "ALGORITHMS"',
       series: [
-        { key: 'bm', name: 'Boyer–Moore', color: '#004c4c' },
-        { key: 'bf', name: 'Brute Force', color: '#66b2b2' },
+        { key: 'bm', name: 'Boyer–Moore', color: '#233F5B' },
+        { key: 'bf', name: 'Brute Force', color: '#83B9E6' },
       ],
       data: [
         { n: 10000, bm: 0.005, bf: 0.011 },
@@ -278,8 +278,8 @@ export const LAB_PART_2 = {
     benchmark: {
       xLabel: 'Number of Cities (N)',
       series: [
-        { key: 'bnb', name: 'Branch & Bound', color: '#004c4c' },
-        { key: 'bf', name: 'Brute Force (N-1)!', color: '#66b2b2' },
+        { key: 'bnb', name: 'Branch & Bound', color: '#233F5B' },
+        { key: 'bf', name: 'Brute Force (N-1)!', color: '#83B9E6' },
       ],
       data: [
         { n: 4, bnb: 0.010, bf: 0.001 },

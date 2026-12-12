@@ -44,7 +44,7 @@ export const THEORY_ROUTES = [
   {
     path: '/theory/tsp-branch-and-bound',
     shortTitle: 'TSP (BnB)',
-    title: 'Traveling Salesperson Problem',
+    title: 'Traveling Salesperson Problem (Branch-and-Bound)',
     group: 'Limitations, Backtracking & Intractability',
     summary: 'Branch-and-Bound state-space tree construction, matrix reduction bounding, and pruning.',
   },

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import {
   ResponsiveContainer,
   LineChart,
@@ -10,12 +10,11 @@ import {
   Tooltip,
   Legend,
 } from 'recharts';
-import { ExternalLink, Image as ImageIcon } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Image as ImageIcon } from 'lucide-react';
 import CodeBlock from './CodeBlock';
 import PageBanner from './PageBanner';
 import { MathBlock, MathText } from './MathBlock';
 import { LAB_ROUTES } from '../data/routes';
-import { PORTFOLIO_CONFIG } from '../config';
 
 function ScreenshotCard({ slug, shot }) {
   const [imgError, setImgError] = useState(false);
@@ -45,8 +44,8 @@ function ScreenshotCard({ slug, shot }) {
               margin: 0,
               padding: '0.6rem',
               borderRadius: '6px',
-              background: '#0f172a',
-              color: '#cbd5e1',
+              background: '#233F5B',
+              color: '#F5FAFF',
               fontSize: '0.73rem',
               overflowX: 'auto',
             }}
@@ -72,6 +71,28 @@ export default function LabPage({ lab }) {
       />
 
       <div className="content-container">
+        <nav className="topic-subnav" aria-label="Lab experiment navigation">
+          <div className="topic-subnav-top">
+            <Link to="/lab" className="topic-back-link">
+              <ArrowLeft size={15} aria-hidden="true" />
+              <span>All Lab Implementations</span>
+            </Link>
+            <span className="topic-subnav-count">
+              Experiment {idx >= 0 ? idx + 1 : 1} of {LAB_ROUTES.length}
+            </span>
+          </div>
+          <div className="topic-subnav-pills">
+            {LAB_ROUTES.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                className={({ isActive }) => `topic-tab ${isActive ? 'active' : ''}`}
+              >
+                {item.shortTitle}
+              </NavLink>
+            ))}
+          </div>
+        </nav>
 
       {/* 1. Introduction */}
       <section className="section-card">
@@ -108,16 +129,18 @@ export default function LabPage({ lab }) {
           <span className="step-badge lab">3</span>
           C++ Code (Well-Commented)
         </h2>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', marginBottom: '0.6rem', fontSize: '0.84rem' }}>
-          <a
-            href={lab.driveUrl || PORTFOLIO_CONFIG.sourceCodeRepoUrl}
-            target="_blank"
-            rel="noreferrer"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontWeight: 600 }}
-          >
-            View Source on Google Drive <ExternalLink size={14} />
-          </a>
-        </div>
+        {lab.driveUrl && (
+          <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', marginBottom: '0.6rem', fontSize: '0.84rem' }}>
+            <a
+              href={lab.driveUrl}
+              target="_blank"
+              rel="noreferrer"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontWeight: 600 }}
+            >
+              View Source on Google Drive <ExternalLink size={14} />
+            </a>
+          </div>
+        )}
         <CodeBlock code={lab.cppCode} title={lab.cppFile} language="cpp" />
       </section>
 
@@ -177,11 +200,11 @@ export default function LabPage({ lab }) {
         </div>
       </section>
 
-      {/* 6. Sample Input & Output Screenshots */}
+      {/* 6. Sample Input / Output Screenshots */}
       <section className="section-card">
         <h2 className="section-heading">
           <span className="step-badge lab">6</span>
-          Sample Input and Output (Screenshots — Minimum 3 Test Cases)
+          Sample Input / Output Screenshots
         </h2>
         <div className="screenshot-grid">
           {lab.screenshots.map((shot) => (
@@ -252,25 +275,46 @@ export default function LabPage({ lab }) {
           </table>
         </div>
 
-        <div style={{ width: '100%', height: 300, marginTop: '1.25rem' }}>
+        <div style={{ width: '100%', height: 330, marginTop: '1.25rem' }}>
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={lab.benchmark.data} margin={{ top: 10, right: 20, left: 10, bottom: 10 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-              <XAxis dataKey="n" stroke="#475569" fontSize={12} />
-              <YAxis stroke="#475569" fontSize={12} unit=" ms" />
-              <Tooltip />
-              <Legend />
-              {lab.benchmark.series.map((s) => (
-                <Line
-                  key={s.key}
-                  type="monotone"
-                  dataKey={s.key}
-                  name={s.name}
-                  stroke={s.color}
-                  strokeWidth={2.5}
-                  dot={{ r: 4 }}
-                />
-              ))}
+            <LineChart data={lab.benchmark.data} margin={{ top: 10, right: 20, left: 10, bottom: 24 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#C6E0F7" />
+              <XAxis
+                dataKey="n"
+                stroke="#233F5B"
+                fontSize={12}
+                label={{
+                  value: lab.benchmark.xLabel,
+                  position: 'insideBottom',
+                  offset: -14,
+                  fill: '#4A6682',
+                  fontSize: 12,
+                }}
+              />
+              <YAxis stroke="#233F5B" fontSize={12} unit=" ms" />
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: '#FFFFFF',
+                  border: '1px solid #C6E0F7',
+                  borderRadius: '8px',
+                  color: '#233F5B',
+                }}
+              />
+              <Legend verticalAlign="top" height={34} />
+              {lab.benchmark.series.map((s, seriesIdx) => {
+                const palette = ['#233F5B', '#83B9E6', '#4A6682'];
+                return (
+                  <Line
+                    key={s.key}
+                    type="monotone"
+                    dataKey={s.key}
+                    name={s.name}
+                    stroke={s.color || palette[seriesIdx % palette.length]}
+                    strokeWidth={2.5}
+                    dot={{ r: 4 }}
+                  />
+                );
+              })}
             </LineChart>
           </ResponsiveContainer>
         </div>

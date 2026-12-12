@@ -1,142 +1,198 @@
-import { User, Cpu, Compass, HeartHandshake, Sparkles } from 'lucide-react';
-import PageBanner from '../components/PageBanner';
+import {
+  User,
+  GraduationCap,
+  Code2,
+  Compass,
+  Sparkles,
+  Music,
+  Lightbulb,
+  Layers,
+} from 'lucide-react';
+
+const STUDENT_PROFILE = {
+  name: 'J Anupama',
+  branch: 'Computer Science and Engineering',
+  university: 'KLE Technological University, Hubballi',
+  usn: '01FE25BCS423',
+  rollNo: '663',
+  graduationYear: '2029',
+};
 
 const SKILL_GROUPS = [
-  { label: 'Programming Languages', items: ['C++', 'JavaScript'] },
-  { label: 'Frontend', items: ['HTML', 'CSS', 'React'] },
-  { label: 'Backend', items: ['Node.js'] },
-  { label: 'Database', items: ['SQL'] },
-  { label: 'Other Interests', items: ['AI/ML', 'Problem Solving', 'Software Development'] },
+  {
+    category: 'Programming Languages',
+    items: ['C', 'C++'],
+  },
+  {
+    category: 'Web Development',
+    items: ['HTML', 'CSS', 'JavaScript'],
+  },
+  {
+    category: 'Core Learning Areas',
+    items: [
+      'Data Structures and Algorithms',
+      'Design and Analysis of Algorithms',
+      'Problem Solving',
+    ],
+  },
+  {
+    category: 'Tools',
+    items: ['Visual Studio Code', 'GitHub', 'Vercel'],
+  },
 ];
 
 const INTERESTS = [
-  'Artificial Intelligence & Machine Learning',
+  'Artificial Intelligence and emerging technologies',
+  'Software Development',
   'Web Development',
-  'Space & Astronomy',
-  'Competitive Programming',
-  'Emerging Technologies',
+  'Creative Problem Solving',
+  'Building products that solve real-world problems',
+  'Exploring innovative ideas',
+  'Data Structures and Algorithms',
+  'Understanding how technology works behind the scenes',
 ];
 
 const HOBBIES = [
-  'Solving coding challenges',
-  'Exploring new technologies',
-  'Learning about science and space',
-  'Building personal projects',
+  {
+    title: 'Dancing',
+    description:
+      'Expressing myself through dance and enjoying creativity through movement.',
+    Icon: Music,
+  },
+  {
+    title: 'Exploring Beyond Imagination',
+    description:
+      'Thinking beyond conventional boundaries, exploring possibilities and imagining new ideas.',
+    Icon: Compass,
+  },
+  {
+    title: 'Bringing Ideas to Real Life',
+    description:
+      'Turning imaginative thoughts into practical creations through experimentation and creativity.',
+    Icon: Lightbulb,
+  },
+  {
+    title: 'Creative Exploration',
+    description:
+      'Trying new things, discovering possibilities and learning through experiences.',
+    Icon: Layers,
+  },
 ];
 
 export default function AboutPage() {
   return (
-    <article>
-      <PageBanner
-        title="Prathamesh Patil"
-        subtitle="USN: 01FE25BCS343 · Roll No: 620 · Computer Science Engineering"
-      />
-
-      <div className="content-container">
-        <section className="section-card">
-          <h2 className="section-heading">
-            <User size={18} color="var(--teal-mid)" />
-            Introduction
-          </h2>
-          <div className="prose">
-            <p>
-              I&apos;m a Computer Science Engineering student passionate about building web
-              applications, solving problems, and exploring emerging technologies.
+    <article className="about-page">
+      <header className="about-hero">
+        <div className="about-container">
+          <div className="about-hero-card">
+            <div className="about-eyebrow">
+              <GraduationCap size={16} aria-hidden="true" />
+              <span>Student Portfolio · DAA Self-Learning</span>
+            </div>
+            <h1 className="about-name">{STUDENT_PROFILE.name}</h1>
+            <p className="about-subtitle">
+              {STUDENT_PROFILE.branch} · {STUDENT_PROFILE.university}
             </p>
-          </div>
-        </section>
-
-        <section className="section-card">
-          <h2 className="section-heading">
-            <Sparkles size={18} color="var(--teal-mid)" />
-            About Me
-          </h2>
-          <div className="prose">
-            <ul>
-              <li>
-                Currently pursuing Computer Science Engineering at{' '}
-                <strong>KLE Technological University, Hubballi</strong>.
-              </li>
-              <li>
-                I enjoy turning ideas into functional applications and continuously improving my
-                technical skills across web development, artificial intelligence, computer science,
-                and space exploration.
-              </li>
-              <li>
-                I believe in learning by building and understanding concepts rather than just
-                memorizing them.
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <section className="section-card">
-          <h2 className="section-heading">
-            <Cpu size={18} color="var(--teal-mid)" />
-            Skills
-          </h2>
-          <div className="table-wrap">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Category</th>
-                  <th>Technologies &amp; Focus Areas</th>
-                </tr>
-              </thead>
-              <tbody>
-                {SKILL_GROUPS.map((group) => (
-                  <tr key={group.label}>
-                    <td><strong>{group.label}</strong></td>
-                    <td>
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-                        {group.items.map((item) => (
-                          <span key={item} className="badge-type">{item}</span>
-                        ))}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <div className="card-grid" style={{ marginBottom: '1.25rem' }}>
-          <section className="section-card" style={{ marginBottom: 0 }}>
-            <h2 className="section-heading">
-              <Compass size={18} color="var(--teal-mid)" />
-              Interests
-            </h2>
-            <div className="prose">
-              <ul>
-                {INTERESTS.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+            <div className="about-meta-row" aria-label="Academic details">
+              <span className="about-meta-pill">USN: {STUDENT_PROFILE.usn}</span>
+              <span className="about-meta-pill">Roll No: {STUDENT_PROFILE.rollNo}</span>
+              <span className="about-meta-pill">
+                Graduation Year: {STUDENT_PROFILE.graduationYear}
+              </span>
             </div>
-          </section>
-
-          <section className="section-card" style={{ marginBottom: 0 }}>
-            <h2 className="section-heading">
-              <HeartHandshake size={18} color="var(--teal-mid)" />
-              Hobbies
-            </h2>
-            <div className="prose">
-              <ul>
-                {HOBBIES.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </section>
+          </div>
         </div>
+      </header>
 
-        <section className="section-card">
-          <div className="prose">
+      <div className="about-container about-sections">
+        {/* About Me */}
+        <section className="about-card" aria-labelledby="about-me-heading">
+          <h2 id="about-me-heading" className="about-section-heading">
+            <span className="about-icon-badge">
+              <User size={17} aria-hidden="true" />
+            </span>
+            <span>About Me</span>
+          </h2>
+          <div className="about-prose">
             <p>
-              I&apos;m always open to connecting with fellow developers, collaborating on interesting
-              projects, and exploring new opportunities.
+              I&apos;m J Anupama, a Computer Science and Engineering student at KLE Technological
+              University.
             </p>
+            <p>
+              I&apos;m interested in software development, problem-solving and exploring how
+              technology can solve everyday challenges. I enjoy learning by building projects,
+              experimenting with ideas and understanding how things work behind the scenes.
+            </p>
+            <p>
+              I believe in learning through experience, creativity and continuous improvement.
+              I&apos;m currently strengthening my programming fundamentals, data structures and
+              algorithmic thinking while exploring web development.
+            </p>
+          </div>
+        </section>
+
+        {/* Skills */}
+        <section className="about-card" aria-labelledby="skills-heading">
+          <h2 id="skills-heading" className="about-section-heading">
+            <span className="about-icon-badge">
+              <Code2 size={17} aria-hidden="true" />
+            </span>
+            <span>My Skills</span>
+          </h2>
+          <div className="about-skill-groups">
+            {SKILL_GROUPS.map((group) => (
+              <div key={group.category} className="about-skill-group">
+                <h3 className="about-skill-category">{group.category}</h3>
+                <div className="about-tag-list">
+                  {group.items.map((skill) => (
+                    <span key={skill} className="about-skill-tag">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Interests */}
+        <section className="about-card" aria-labelledby="interests-heading">
+          <h2 id="interests-heading" className="about-section-heading">
+            <span className="about-icon-badge">
+              <Compass size={17} aria-hidden="true" />
+            </span>
+            <span>My Interests</span>
+          </h2>
+          <ul className="about-interest-list">
+            {INTERESTS.map((interest) => (
+              <li key={interest} className="about-interest-item">
+                <span className="about-interest-dot" aria-hidden="true" />
+                <span>{interest}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Hobbies */}
+        <section className="about-card" aria-labelledby="hobbies-heading">
+          <h2 id="hobbies-heading" className="about-section-heading">
+            <span className="about-icon-badge">
+              <Sparkles size={17} aria-hidden="true" />
+            </span>
+            <span>My Hobbies</span>
+          </h2>
+          <div className="about-hobby-grid">
+            {HOBBIES.map(({ title, description, Icon }) => (
+              <div key={title} className="about-hobby-card">
+                <div className="about-hobby-header">
+                  <span className="about-hobby-icon">
+                    <Icon size={16} aria-hidden="true" />
+                  </span>
+                  <h3 className="about-hobby-title">{title}</h3>
+                </div>
+                <p className="about-hobby-desc">{description}</p>
+              </div>
+            ))}
           </div>
         </section>
       </div>

@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import CodeBlock from './CodeBlock';
 import PageBanner from './PageBanner';
 import { MathBlock, MathText } from './MathBlock';
@@ -17,12 +18,34 @@ export default function TheoryPage({ topic }) {
       />
 
       <div className="content-container">
+        <nav className="topic-subnav" aria-label="Theory topic navigation">
+          <div className="topic-subnav-top">
+            <Link to="/theory" className="topic-back-link">
+              <ArrowLeft size={15} aria-hidden="true" />
+              <span>All Theory Topics</span>
+            </Link>
+            <span className="topic-subnav-count">
+              Topic {idx >= 0 ? idx + 1 : 1} of {THEORY_ROUTES.length}
+            </span>
+          </div>
+          <div className="topic-subnav-pills">
+            {THEORY_ROUTES.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                className={({ isActive }) => `topic-tab ${isActive ? 'active' : ''}`}
+              >
+                {item.shortTitle}
+              </NavLink>
+            ))}
+          </div>
+        </nav>
 
-      {/* 1. Introduction */}
+      {/* 1. Introduction / Context */}
       <section className="section-card">
         <h2 className="section-heading">
           <span className="step-badge theory">1</span>
-          Introduction
+          Introduction / Context
         </h2>
         <div className="prose">
           {topic.introduction.map((p, i) => (

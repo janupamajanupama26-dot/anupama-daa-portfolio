@@ -104,7 +104,7 @@ export default function SubjectOverviewPage() {
         {/* About the Subject */}
         <section className="section-card">
           <h2 className="section-heading">
-            <BookMarked size={18} color="var(--teal-mid)" />
+            <BookMarked size={18} color="var(--accent-blue)" />
             About the Subject
           </h2>
           <div className="prose">
@@ -125,7 +125,7 @@ export default function SubjectOverviewPage() {
         {/* Importance of DAA */}
         <section className="section-card">
           <h2 className="section-heading">
-            <Compass size={18} color="var(--teal-mid)" />
+            <Compass size={18} color="var(--accent-blue)" />
             Importance of DAA in Computer Science
           </h2>
           <div className="prose">
@@ -140,7 +140,7 @@ export default function SubjectOverviewPage() {
         {/* What I Have Learned */}
         <section className="section-card">
           <h2 className="section-heading">
-            <Layers size={18} color="var(--teal-mid)" />
+            <Layers size={18} color="var(--accent-blue)" />
             What I Have Learned
           </h2>
           <div className="card-grid">
@@ -154,7 +154,7 @@ export default function SubjectOverviewPage() {
                   padding: '1.05rem 1.15rem',
                 }}
               >
-                <h3 style={{ margin: '0 0 0.6rem', fontSize: '0.98rem', color: 'var(--teal-deepest)' }}>
+                <h3 style={{ margin: '0 0 0.6rem', fontSize: '0.98rem', color: 'var(--text-primary)' }}>
                   {mod.title}
                 </h3>
                 <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
@@ -170,7 +170,7 @@ export default function SubjectOverviewPage() {
         {/* Skills Developed */}
         <section className="section-card">
           <h2 className="section-heading">
-            <Cpu size={18} color="var(--teal-mid)" />
+            <Cpu size={18} color="var(--accent-blue)" />
             Skills Developed
           </h2>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
@@ -189,7 +189,7 @@ export default function SubjectOverviewPage() {
         {/* Personal Learning Perspective */}
         <section className="section-card">
           <h2 className="section-heading">
-            <Lightbulb size={18} color="var(--teal-mid)" />
+            <Lightbulb size={18} color="var(--accent-blue)" />
             Personal Learning Perspective
           </h2>
           <div className="prose">

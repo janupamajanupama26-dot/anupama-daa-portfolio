@@ -79,8 +79,8 @@ export const LAB_PART_1 = {
     benchmark: {
       xLabel: 'Matrix Size (N × N)',
       series: [
-        { key: 'conv', name: 'Conventional O(n³)', color: '#66b2b2' },
-        { key: 'strassen', name: 'Strassen (leaf=32)', color: '#004c4c' },
+        { key: 'conv', name: 'Conventional O(n³)', color: '#83B9E6' },
+        { key: 'strassen', name: 'Strassen (leaf=32)', color: '#233F5B' },
       ],
       data: [
         { n: 32, conv: 0.019, strassen: 0.020 },
@@ -178,9 +178,9 @@ export const LAB_PART_1 = {
     benchmark: {
       xLabel: 'Input Size (N)',
       series: [
-        { key: 'perm', name: 'Permutations O(n·n!)', color: '#004c4c' },
-        { key: 'sub', name: 'Subsets O(n·2ⁿ)', color: '#008080' },
-        { key: 'comb', name: 'Comb(N, N/2)', color: '#66b2b2' },
+        { key: 'perm', name: 'Permutations O(n·n!)', color: '#233F5B' },
+        { key: 'sub', name: 'Subsets O(n·2ⁿ)', color: '#4A6682' },
+        { key: 'comb', name: 'Comb(N, N/2)', color: '#83B9E6' },
       ],
       data: [
         { n: 4, perm: 0.004, sub: 0.004, comb: 0.001 },
@@ -279,8 +279,8 @@ export const LAB_PART_1 = {
     benchmark: {
       xLabel: 'Vertices V (E ≈ 10V)',
       series: [
-        { key: 'dfs', name: 'DFS Topological Sort', color: '#004c4c' },
-        { key: 'kahn', name: "Kahn's BFS Algorithm", color: '#66b2b2' },
+        { key: 'dfs', name: 'DFS Topological Sort', color: '#233F5B' },
+        { key: 'kahn', name: "Kahn's BFS Algorithm", color: '#83B9E6' },
       ],
       data: [
         { n: 1000, dfs: 0.022, kahn: 0.016 },
